@@ -1,0 +1,112 @@
+body { 
+  margin: 0; 
+  overflow: hidden; 
+}
+svg { 
+  width: 100vw; 
+  height: 100vh; 
+}
+circle { 
+  stroke: #fff; 
+  stroke-width: 1.8px;
+  cursor: pointer;
+  transition: stroke 0.3s ease;
+}
+circle:hover {
+  stroke: #333;
+  stroke-width: 2.5px;
+}
+line { 
+  stroke: #999; 
+  stroke-opacity: 0.6; 
+}
+text {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-size: 1rem;
+}
+input {
+  position: fixed;
+  top: 0;
+  padding: 0.6em 0.75em;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline-offset: 2px;
+}
+input#cypher-query {
+  left: 0;
+  width: calc(100vw - 120px);
+  margin: 8px 10px 0 10px;
+}
+input#query-btn {
+  right: 0;
+  width: 100px;
+  margin: 8px 10px 0 0;
+  background-color: #0052cc;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+input#query-btn:hover {
+  background-color: #003d99;
+}
+
+select#preset-queries {
+  position: fixed;
+  top: 3.7em;
+  left: 10px;
+  width: calc(100vw - 20px);
+  padding: 0.5em;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+}
+/*
+  Update these styles to fit your data
+*/
+.Book { fill: #4caf50; }      /* Green */
+.User { fill: #2196f3; }      /* Blue */
+.Author { fill: #ff9800; }    /* Orange */
+.Tag { fill: #9c27b0; }       /* Purple */
+
+/* Legend */
+#legend {
+  position: fixed;
+  bottom: 15px;
+  left: 15px;
+  background: white;
+  border: 1px solid #ddd;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+  user-select: none;
+  font-weight: 600;
+  color: #444;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 14px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: white;
+  cursor: default;
+  user-select: none;
+}
+
+.legend-item.book { background: #4caf50; }
+.legend-item.user { background: #2196f3; }
+.legend-item.author { background: #ff9800; }
+.legend-item.tag { background: #9c27b0; }
+
+.tooltip {
+  z-index: 9999;
+  pointer-events: none;
+}

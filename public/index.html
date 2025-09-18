@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>iSchool Neo4j Project with D3</title>
+  <script src="assets/js/d3.v7.min.js" defer></script>
+  <script src="assets/js/graph.js" defer></script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <svg></svg>
+
+  <div id="controls">
+    <input
+      id="cypher-query"
+      placeholder="Cypher Query"
+      value="MATCH (b:Book)-[:WRITTEN_BY]->(a:Author) RETURN b, a LIMIT 50;"
+    />
+    <input type="button" value="Run Query" id="query-btn" />
+    <select id="preset-queries">
+      <option value="">Select a preset query</option>
+      <option value="mostActiveUsers">Most Active Users + Their Rated Books</option>
+      <option value="commonTags">Top 5 Common Tags + Their Books </option>
+      <option value="fantasyBooks">Highly Rated Fantasy Books</option>
+      <option value="philosophyBooks">Books Tagged as “Philosophy”</option>
+      <option value="mutualFavorites">Users with Shared Favorite Books</option>
+      <option value="coAuthors">Co-authors and Books they have Collaborated on </option>
+    </select>
+  </div>
+
+  <div id="legend">
+    <strong>Legend:</strong>
+    <span class="legend-item book">Book</span>
+    <span class="legend-item author">Author</span>
+    <span class="legend-item user">User</span>
+    <span class="legend-item tag">Tag</span>
+  </div>
+
+  <script>
+    const queries = {
+      commonTags: `
+        MATCH (u:User)-[r:RATED]->(b:Book)-[:TAGGED_AS]->(t:Tag)
+        WHERE toLower(t.name) <> 'to-read'
+        WITH t, count(*) AS usage
+        ORDER BY usage DESC
+        LIMIT 5
+        MATCH (b2:Book)-[:TAGGED_AS]->(t)
+        RETURN b2, t
+        LIMIT 100;`,
+
+      mostActiveUsers: `
+        MATCH (u:User)-[:RATED]->(b:Book)
+        WITH u, count(b) AS booksRated
+        ORDER BY booksRated DESC
+        LIMIT 10
+        MATCH (u)-[:RATED]->(b)
+        RETURN u, b
+        LIMIT 100;`,
+
+      fantasyBooks: `
+        MATCH (b:Book)-[:TAGGED_AS]->(t:Tag)
+        WHERE toLower(t.name) CONTAINS "fantasy" AND b.average_rating >= 4.0
+        RETURN b, t
+        LIMIT 50;`,
+
+      philosophyBooks: `
+        MATCH (b:Book)-[:TAGGED_AS]->(t:Tag)
+        WHERE toLower(t.name) CONTAINS "philosophy"
+        RETURN b, t
+        LIMIT 100;`,
+
+      mutualFavorites: `
+        MATCH (u1:User)-[r1:RATED]->(b:Book)<-[r2:RATED]-(u2:User)
+        WHERE u1 <> u2 AND r1.rating >= 4 AND r2.rating >= 4
+        RETURN u1, u2, b
+        LIMIT 50;`,
+      
+      coAuthors: `
+        MATCH (a1:Author)<-[:WRITTEN_BY]-(b:Book)-[:WRITTEN_BY]->(a2:Author)
+        WHERE a1 <> a2
+        RETURN a1, a2, b
+        ORDER BY a1.name, a2.name
+        LIMIT 50;`
+    };
+
+    document.getElementById("preset-queries").addEventListener("change", (e) => {
+      const selected = e.target.value;
+      if (queries[selected]) {
+        document.getElementById("cypher-query").value = queries[selected];
+      }
+    });
+  </script>
+</body>
+</html>
